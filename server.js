@@ -1,9 +1,11 @@
 import 'dotenv/config';
 import express from 'express';
+import { sessions } from './db.js';
 
 const app = express();
 app.use(express.json({ limit: '50kb' }));
 app.use(express.static('public'));
+app.use('/api/sessions', sessions);
 const { ANTHROPIC_API_KEY: key, MODEL = 'claude-sonnet-5-5', PORT = 3000 } = process.env;
 
 async function ask(prompt) {
@@ -28,4 +30,4 @@ app.post('/api/questions', route(b =>
 app.post('/api/feedback', route(b =>
   `You are a kind, honest interview coach. Question: ${b.question}\nAnswer: ${b.answer}\nReply only with JSON: {"score":0-10,"good":"one sentence","improve":"one sentence","sample":"a stronger answer in under 80 words, without inventing facts about the candidate"}`));
 
-app.listen(PORT, () => console.log(`Open http://localhost:${PORT}`));
+app.listen(PORT, '127.0.0.1', () => console.log(`Open http://localhost:${PORT}`));
