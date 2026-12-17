@@ -1,26 +1,32 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Interview Companion</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body><main>
+<title>Interview Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2"></head><body><main>
+<header><span class="logo">IC</span>Interview Companion</header>
 <section id="setup">
-  <h1>Walk in already rehearsed.</h1>
-  <p>Answer five questions out loud. Your coach listens and shows you what to fix.</p>
-  <label>Job you want<input id="role" value="Full-stack developer"></label>
-  <label>Experience<select id="level"><option>Fresher</option><option>Junior</option><option>Senior</option></select></label>
+  <h1>Practise today.<br><em>Get hired</em> tomorrow.</h1>
+  <p class="soft">5 questions, instant coaching, about 10 minutes.</p>
+  <div class="card">
+    <label for="role">Job you want</label><input id="role" value="Full-stack developer">
+    <fieldset><legend>Experience</legend><div class="chips">
+      <label><input type="radio" name="level" value="Fresher" checked><span>Fresher</span></label>
+      <label><input type="radio" name="level" value="Junior"><span>Junior</span></label>
+      <label><input type="radio" name="level" value="Senior"><span>Senior</span></label>
+    </div></fieldset>
+  </div>
   <button id="start">Start interview</button>
 </section>
 <section id="room" hidden>
-  <p id="count"></p>
-  <div class="stage"><div id="orb"></div><h2 id="question" aria-live="polite"></h2>
-    <button class="ghost" id="hear">Hear question</button></div>
-  <textarea id="answer" rows="6" placeholder="Speak or type your answer" aria-label="Your answer"></textarea>
-  <div class="meters">
-    <div><b id="words">0</b>words</div><div><b id="fillers">0</b>filler words</div><div><b id="time">0:00</b>time</div>
-  </div>
-  <div class="row"><button class="ghost" id="mic">Speak answer</button><button id="submit">Get feedback</button></div>
+  <div class="top"><span id="count"></span><span id="time">0:00</span></div>
+  <progress id="bar" max="5" value="1"></progress>
+  <div class="card question"><h2 id="question" aria-live="polite"></h2><button class="link" id="hear">🔊 Listen</button></div>
+  <button id="mic">🎙️ Tap to speak</button>
+  <textarea id="answer" rows="6" placeholder="Your answer appears here. You can type too." aria-label="Your answer"></textarea>
+  <p class="soft"><b id="words">0</b> words · <b id="fillers">0</b> filler words</p>
+  <button id="submit">Get feedback</button>
   <div id="feedback" aria-live="polite"></div>
-  <button id="next" hidden>Next question</button>
+  <button id="next" hidden></button>
 </section>
-<section id="report" hidden><h1 id="total"></h1><ol id="summary"></ol><button onclick="location.reload()">Practise again</button></section>
-</main><script src="app.js"></script></body></html>
+<section id="report" hidden><h1 id="total"></h1><ol id="summary" class="card"></ol><button onclick="location.reload()">Practise again</button></section>
+</main><script src="app.js?v=2"></script></body></html>
