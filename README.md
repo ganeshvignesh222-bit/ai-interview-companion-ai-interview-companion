@@ -9,3 +9,6 @@ A spoken mock interview with live delivery coaching.
 
 Without a key it runs in practice mode: built-in questions and rule-based feedback.
 Voice input needs Chrome or Edge. Typing works in any browser.
+
+## Download
+[Download ZIP](https://github.com/ganeshvignesh222-bit/ai-interview-companion-ai-interview-companion/archive/refs/heads/main.zip)
