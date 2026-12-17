@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Interview Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><main>
+<section id="setup">
+  <h1>Walk in already rehearsed.</h1>
+  <p>Answer five questions out loud. Your coach listens and shows you what to fix.</p>
+  <label>Job you want<input id="role" value="Full-stack developer"></label>
+  <label>Experience<select id="level"><option>Fresher</option><option>Junior</option><option>Senior</option></select></label>
+  <button id="start">Start interview</button>
+</section>
+<section id="room" hidden>
+  <p id="count"></p>
+  <div class="stage"><div id="orb"></div><h2 id="question" aria-live="polite"></h2>
+    <button class="ghost" id="hear">Hear question</button></div>
+  <textarea id="answer" rows="6" placeholder="Speak or type your answer" aria-label="Your answer"></textarea>
+  <div class="meters">
+    <div><b id="words">0</b>words</div><div><b id="fillers">0</b>filler words</div><div><b id="time">0:00</b>time</div>
+  </div>
+  <div class="row"><button class="ghost" id="mic">Speak answer</button><button id="submit">Get feedback</button></div>
+  <div id="feedback" aria-live="polite"></div>
+  <button id="next" hidden>Next question</button>
+</section>
+<section id="report" hidden><h1 id="total"></h1><ol id="summary"></ol><button onclick="location.reload()">Practise again</button></section>
+</main><script src="app.js"></script></body></html>
